@@ -2,7 +2,7 @@ extends StaticBody2D
 
 var moving:= false
 var move_distance := 10
-var move_speed := 80
+var move_speed := 100
 
 var original_position: Vector2
 var target_position: Vector2
