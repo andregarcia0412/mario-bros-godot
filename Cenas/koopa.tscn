@@ -54,3 +54,6 @@ scale = Vector2(0.8, 1.1)
 rotation = 1.5708
 target_position = Vector2(4.37114e-07, 10)
 collision_mask = 2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

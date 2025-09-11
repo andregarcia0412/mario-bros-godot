@@ -69,3 +69,11 @@ shape = SubResource("RectangleShape2D_yuqgu")
 [node name="Jump_Sound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_ybr15")
 volume_db = -10.0
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_yuqgu")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
