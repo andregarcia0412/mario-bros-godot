@@ -130,3 +130,6 @@ position = Vector2(275, 131)
 
 [node name="Koopa3" parent="Enemies" instance=ExtResource("11_7yi6i")]
 position = Vector2(1365, 115)
+
+[node name="Koopa4" parent="Enemies" instance=ExtResource("11_7yi6i")]
+position = Vector2(330, 184)

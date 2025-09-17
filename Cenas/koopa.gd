@@ -30,7 +30,7 @@ func _on_stomp(player_position: Vector2):
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area is Koopa and (area as Koopa).in_a_shell and (area as Koopa).h_speed != 0:
+	if area is Koopa and (area as Koopa).in_shell and (area as Koopa).h_speed != 0:
 		_die_from_hit()
 
 

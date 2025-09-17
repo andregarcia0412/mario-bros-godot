@@ -38,7 +38,7 @@ func _die_from_hit():
 	rotation_degrees = 180
 	
 	set_collision_layer_value(3, false)
-	set_collision_mask_value(1,false)
+	set_collision_mask_value(1, false)
 	
 	var die_tween = get_tree().create_tween()
 	die_tween.tween_property(self, "position", position + Vector2(0, -10), .08)

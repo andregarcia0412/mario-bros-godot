@@ -9,6 +9,13 @@ class_name Player
 @export var run_speed = 200
 var speed = 100
 
+@export_group("Stompimg Enemies")
+@export var min_stomp_degree = 35
+@export var max_stomp_degree = 145
+@export var stomp_y_velocity = -150
+
+@onready var area_2d: Area2D = $Area2D
+var is_dead = false
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 func _physics_process(delta: float) -> void:
@@ -43,5 +50,30 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area is Enemy:
+	if not (area is Enemy) and is_dead:
+		return
+		
+	if (area is Koopa) and (area as Koopa).in_shell:
+		(area as Koopa)._on_stomp(global_position)
+		return
+	
+	var angle = rad_to_deg(position.angle_to_point((area as Enemy).position))
+	
+	if angle > min_stomp_degree and angle < max_stomp_degree:
 		(area as Enemy)._die()
+		velocity.y = stomp_y_velocity
+	else:
+		_die()
+
+func _die():
+	is_dead = true
+	$AnimatedSprite2D.play("small_die")
+	area_2d.set_collision_layer_value(1, false)
+	area_2d.set_collision_mask_value(3, false)
+	area_2d.set_collision_mask_value(4, false)
+	set_physics_process(false)
+	
+	var death_tween = get_tree().create_tween()
+	death_tween.tween_property(self,"position", position + Vector2(0, -25), 0.3)
+	death_tween.tween_property(self,"position", position + Vector2(0,250),2)
+	death_tween.tween_callback(func (): get_tree().reload_current_scene())
