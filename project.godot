@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="mini_mario_demo"
-run/main_scene="uid://dnd2pffg00up7"
+run/main_scene="uid://34ecqxw0luy8"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
